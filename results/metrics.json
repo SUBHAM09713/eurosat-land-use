@@ -1,0 +1,264 @@
+{
+  "patches": 27000,
+  "cells": 950,
+  "epochs": 12,
+  "split_sizes": {
+    "random": [
+      18900,
+      2700,
+      5400
+    ],
+    "spatial": [
+      18882,
+      2717,
+      5401
+    ]
+  },
+  "test_class_counts": {
+    "random": [
+      601,
+      628,
+      602,
+      483,
+      496,
+      382,
+      486,
+      616,
+      499,
+      607
+    ],
+    "spatial": [
+      872,
+      622,
+      408,
+      490,
+      548,
+      585,
+      329,
+      489,
+      482,
+      576
+    ]
+  },
+  "results": {
+    "random": {
+      "Random forest (band stats + indices)": {
+        "accuracy": 0.9104,
+        "macro_f1": 0.9049,
+        "minutes": 0.9
+      },
+      "ResNet-18, RGB, ImageNet-pretrained": {
+        "accuracy": 0.9833,
+        "macro_f1": 0.9825,
+        "minutes": 1.4
+      },
+      "ResNet-18, 13 bands, ImageNet-pretrained": {
+        "accuracy": 0.9874,
+        "macro_f1": 0.9867,
+        "minutes": 2.3
+      },
+      "ResNet-18, 13 bands, from scratch": {
+        "accuracy": 0.9769,
+        "macro_f1": 0.9753,
+        "minutes": 2.4
+      }
+    },
+    "spatial": {
+      "Random forest (band stats + indices)": {
+        "accuracy": 0.8819,
+        "macro_f1": 0.8688,
+        "minutes": 0.9
+      },
+      "ResNet-18, RGB, ImageNet-pretrained": {
+        "accuracy": 0.9757,
+        "macro_f1": 0.9726,
+        "minutes": 1.3
+      },
+      "ResNet-18, 13 bands, ImageNet-pretrained": {
+        "accuracy": 0.9772,
+        "macro_f1": 0.9739,
+        "minutes": 2.3
+      },
+      "ResNet-18, 13 bands, from scratch": {
+        "accuracy": 0.9456,
+        "macro_f1": 0.9403,
+        "minutes": 2.3
+      }
+    }
+  },
+  "band_importance": {
+    "visible RGB (B02-B04)": 0.1835,
+    "red edge (B05-B07, B8A)": 0.0591,
+    "near infrared (B08)": 0.0143,
+    "short-wave infrared (B11, B12)": 0.0809,
+    "atmospheric (B01, B09, B10)": 0.0881
+  },
+  "best_spatial_model": "ResNet-18, 13 bands, ImageNet-pretrained",
+  "per_class_f1": {
+    "AnnualCrop": 0.986,
+    "Forest": 0.978,
+    "HerbaceousVegetation": 0.919,
+    "Highway": 0.986,
+    "Industrial": 0.985,
+    "Pasture": 0.971,
+    "PermanentCrop": 0.945,
+    "Residential": 0.977,
+    "River": 0.995,
+    "SeaLake": 0.998
+  },
+  "top_confusions": [
+    [
+      "HerbaceousVegetation",
+      "Forest",
+      14
+    ],
+    [
+      "HerbaceousVegetation",
+      "Residential",
+      13
+    ],
+    [
+      "PermanentCrop",
+      "HerbaceousVegetation",
+      9
+    ],
+    [
+      "HerbaceousVegetation",
+      "Pasture",
+      7
+    ],
+    [
+      "HerbaceousVegetation",
+      "PermanentCrop",
+      7
+    ],
+    [
+      "Pasture",
+      "AnnualCrop",
+      7
+    ]
+  ],
+  "confusion": [
+    [
+      865,
+      0,
+      0,
+      2,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      613,
+      3,
+      0,
+      0,
+      5,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      14,
+      362,
+      1,
+      1,
+      7,
+      7,
+      13,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      484,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      542,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      7,
+      2,
+      6,
+      0,
+      0,
+      566,
+      2,
+      0,
+      1,
+      1
+    ],
+    [
+      7,
+      2,
+      9,
+      1,
+      0,
+      3,
+      307,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      482,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      481,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      576
+    ]
+  ],
+  "minutes": 14.6
+}

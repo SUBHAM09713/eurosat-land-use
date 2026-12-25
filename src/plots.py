@@ -27,7 +27,7 @@ def make_all(m, cells_path, out):
     ax.set_yticks(yy); ax.set_yticklabels(names, fontsize=8.5); ax.invert_yaxis()
     lo = min(r + s)
     ax.set_xlim(max(0, lo - 10), 101); ax.set_xlabel("test accuracy (%)")
-    ax.legend(fontsize=8, frameon=False, loc="lower left"); _style(ax)
+    ax.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2); _style(ax)
     fig.tight_layout(); fig.savefig(out / "random_vs_spatial.png", dpi=150); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.5, 2.8))
