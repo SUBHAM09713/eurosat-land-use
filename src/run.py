@@ -95,6 +95,7 @@ def main():
            "split_sizes": {k: [len(s) for s in v] for k, v in splits.items()},
            "test_class_counts": {k: np.bincount(y[v[2]], minlength=10).tolist() for k, v in splits.items()}}
     print(out, flush=True)
+    (ROOT / "results").mkdir(exist_ok=True)
     np.savez(ROOT / "results" / "split_cells.npz", lon=lon, lat=lat, test_spatial=splits["spatial"][2])
 
     out["results"] = {}
